@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rozcestník webu</title>
+    <style>
+        :root {
+            --primary-color: #00d4ff; /* Neonová modrá */
+            --secondary-color: #ff007a; /* Neonová růžová */
+            --bg-dark: #0b0b12; /* Hlubší temné pozadí */
+            --card-bg: #14141f; /* Tmavé pozadí pro karty */
+            --text-color: #e2e8f0;
+            --accent-gradient: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Stylový posuvník stránky */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary-color), var(--secondary-color));
+            border-radius: 5px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER & NAVIGACE --- */
+        header {
+            background: #000;
+            padding: 3.5rem 1rem;
+            text-align: center;
+            border-bottom: 3px solid transparent;
+            border-image: var(--accent-gradient) 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efekt záře na pozadí headeru */
+        header::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 60px;
+            background: var(--accent-gradient);
+            filter: blur(90px);
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            background: var(--accent-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 2px 15px rgba(0, 212, 255, 0.3));
+        }
+
+        nav {
+            background: rgba(20, 20, 25, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            border-bottom: 1px solid #1f1f2e;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        /* Efekt podtržení odkazu v menu při najetí */
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 8px var(--primary-color);
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(0, 214, 255, 0.5);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* --- HLAVNÍ OBSAH --- */
+        main {
+            flex: 1;
+            max-width: 1100px;
+            width: 100%;
+            margin: 50px auto;
+            padding: 0 25px;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 214, 255, 0.2);
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #8a94a6;
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+        }
+
+        /* --- ROZCESTNÍK (Karty) --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, var(--card-bg), #0e0e16);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            border: 1px solid #222233;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Barevná horní linka karty, která se aktivuje při hoveru */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            transition: background 0.3s ease;
+        }
+
+        /* Dekorativní kruh na pozadí karty pro hloubku */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 100px;
+            height: 100px;
+            background: var(--accent-gradient);
+            opacity: 0.03;
+            border-radius: 50%;
+            filter: blur(20px);
+            transition: opacity 0.3s ease;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #8a94a6;
+            line-height: 1.5;
+            transition: color 0.3s ease;
+        }
+
+        /* --- HOVER EFEKTY KARET --- */
+        .card:hover {
+            border-color: rgba(255, 0, 122, 0.4);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(255, 0, 122, 0.15), 0 0 30px rgba(0, 214, 255, 0.05);
+        }
+
+        .card:hover::before {
+            background: var(--accent-gradient);
+        }
+
+        .card:hover ::after {
+            opacity: 0.1;
+        }
+
+        .card:hover h3 {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(0, 214, 255, 0.3);
+        }
+
+        .card:hover p {
+            color: #fff;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #050508;
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: auto;
+            font-size: 0.85rem;
+            color: #525866;
+            border-top: 1px solid #111118;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- RESPONZIVITA (Mobily) --- */
+        @media (max-width: 600px) {
+            header {
+                padding: 2.5rem 1rem;
+            }
+
+            header h1 {
+                font-size: 2rem;
+                letter-spacing: 3px;
+            }
+            
+            nav {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                padding: 1.5rem;
+            }
+
+            nav a {
+                width: 100%;
+                text-align: center;
+                padding: 5px 0;
+            }
+
+            nav a::after {
+                display: none; /* Skrytí podtržení na mobilu pro čistší vzhled */
+            }
+            
+            main {
+                margin: 30px auto;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .menu-grid {
+                gap: 20px;
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CyberHub</h1>
+    </header>
+
+    <nav>
+        <a href="#">Domů</a>
+        <a href="#">Nástroje</a>
+        <a href="#">O projektu</a>
+        <a href="#">Kontakt</a>
+    </nav>
+
+    <main>
+        <div class="intro-section">
+            <h2>Vítejte v rozcestníku</h2>
+            <p class="subtitle">Vyberte si sekci nebo aplikaci, kterou chcete spustit. Vše je dostupné na jedno kliknutí.</p>
+        </div>
+
+        <div class="menu-grid">
+            
+            <a href="nastroje.html" class="card">
+                <h3>Online Nástroje</h3>
+                <p>Užitečné webové utility, konvertory a generátory pro každodenní efektivní práci.</p>
+            </a>
+
+            <a href="projekty.html" class="card">
+                <h3>Moje Projekty</h3>
+                <p>Ukázky hotové práce, open-source repozitáře a rozpracované koncepty.</p>
+            </a>
+
+            <a href="navody.html" class="card">
+                <h3>Návody & Dokumentace</h3>
+                <p>Detailní tutoriály, příručky a tipy pro programování a design webů.</p>
+            </a>
+
+            <a href="statistiky.html" class="card">
+                <h3>Statistiky</h3>
+                <p>Přehledné grafy, analýzy dat a monitoring systémů v reálném čase.</p>
+            </a>
+
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 CyberHub. Všechna práva vyhrazena.
+    </footer>
+
+</body>
+</html>
