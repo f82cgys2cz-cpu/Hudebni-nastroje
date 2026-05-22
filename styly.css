@@ -1,11 +1,4 @@
-<!DOCTYPE html>
-<html lang="cs">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rozcestník webu</title>
-    <style>
         :root {
             --primary-color: #00d4ff; /* Neonová modrá */
             --secondary-color: #ff007a; /* Neonová růžová */
@@ -305,54 +298,3 @@
             }
         }
     </style>
-</head>
-<body>
-
-    <header>
-        <h1>CyberHub</h1>
-    </header>
-
-    <nav>
-        <a href="#">Domů</a>
-        <a href="#">Nástroje</a>
-        <a href="#">O projektu</a>
-        <a href="#">Kontakt</a>
-    </nav>
-
-    <main>
-        <div class="intro-section">
-            <h2>Vítejte v rozcestníku</h2>
-            <p class="subtitle">Vyberte si sekci nebo aplikaci, kterou chcete spustit. Vše je dostupné na jedno kliknutí.</p>
-        </div>
-
-        <div class="menu-grid">
-            
-            <a href="nastroje.html" class="card">
-                <h3>Online Nástroje</h3>
-                <p>Užitečné webové utility, konvertory a generátory pro každodenní efektivní práci.</p>
-            </a>
-
-            <a href="projekty.html" class="card">
-                <h3>Moje Projekty</h3>
-                <p>Ukázky hotové práce, open-source repozitáře a rozpracované koncepty.</p>
-            </a>
-
-            <a href="navody.html" class="card">
-                <h3>Návody & Dokumentace</h3>
-                <p>Detailní tutoriály, příručky a tipy pro programování a design webů.</p>
-            </a>
-
-            <a href="statistiky.html" class="card">
-                <h3>Statistiky</h3>
-                <p>Přehledné grafy, analýzy dat a monitoring systémů v reálném čase.</p>
-            </a>
-
-        </div>
-    </main>
-
-    <footer>
-        &copy; 2026 CyberHub. Všechna práva vyhrazena.
-    </footer>
-
-</body>
-</html>
